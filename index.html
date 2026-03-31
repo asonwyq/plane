@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>飞机大战</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <!-- 开始游戏界面 -->
+    <section id="screen-start" class="screen is-active" aria-label="开始游戏">
+      <div class="panel hero">
+        <h1 class="title">飞机大战</h1>
+        <p class="subtitle">选择角色后开始战斗。键盘操作：方向键移动，空格发射。</p>
+        <div class="hero-actions">
+          <button id="btn-to-select" class="btn primary">选择角色</button>
+          <button id="btn-quick-start" class="btn">快速开始</button>
+        </div>
+        <div class="tips">
+          <div class="tip">提示：不同角色拥有不同射速/速度/血量与射击方式。</div>
+        </div>
+      </div>
+    </section>
+
+
+    
+
+    <!-- 选择角色界面 -->
+    <section id="screen-select" class="screen" aria-label="选择角色">
+      <div class="panel">
+        <div class="panel-header">
+          <button id="btn-back-to-start" class="btn ghost">返回</button>
+          <div class="panel-title">
+            <h2>选择你的战机</h2>
+            <p>点击角色卡片进行选择，然后开始游戏。</p>
+          </div>
+          <div class="panel-right">
+            <button id="btn-select-confirm" class="btn primary" disabled>开始战斗</button>
+          </div>
+        </div>
+
+        <div id="character-grid" class="character-grid" role="list"></div>
+
+        <div class="select-detail" aria-live="polite">
+          <div class="detail-card">
+            <div class="detail-title">已选择</div>
+            <div id="selected-character-name" class="detail-name">暂无</div>
+            <div id="selected-character-stats" class="detail-stats"></div>
+          </div>
+          <div class="detail-hint">
+            <div class="detail-title">操作说明</div>
+            <div class="detail-stats">
+              <div>移动：方向键 / A D</div>
+              <div>发射：空格（按住可持续）</div>
+              <div>暂停：P</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游戏界面 -->
+    <section id="screen-game" class="screen" aria-label="游戏进行中">
+      <div class="panel game-panel">
+        <header class="hud">
+          <div class="hud-left">
+            <div class="hud-item">分数：<span id="hud-score">0</span></div>
+            <div class="hud-item">生命：<span id="hud-lives">3</span></div>
+            <div class="hud-item">难度：<span id="hud-difficulty">1</span></div>
+          </div>
+          <div class="hud-right">
+            <button id="btn-pause" class="btn ghost">暂停</button>
+            <button id="btn-exit-game" class="btn ghost">退出</button>
+          </div>
+        </header>
+
+        <div class="game-body">
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="480" height="640" aria-label="游戏画面"></canvas>
+            <div id="game-overlay" class="game-overlay" hidden>
+              <div class="overlay-card">
+                <div id="overlay-title" class="overlay-title">暂停</div>
+                <div id="overlay-body" class="overlay-body">按 P 继续，或者点击按钮。</div>
+                <div class="overlay-actions">
+                  <button id="btn-overlay-resume" class="btn primary">继续</button>
+                  <button id="btn-overlay-retry" class="btn">重新开始</button>
+                  <button id="btn-overlay-back" class="btn ghost">返回选择</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="powerup-legend">
+            <div class="legend-title">道具说明</div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#fb7185;">❤️</span>
+              <span class="legend-label">生命恢复</span>
+              <span class="legend-desc">恢复1点生命值</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#60a5fa;">💨</span>
+              <span class="legend-label">加速</span>
+              <span class="legend-desc">移动速度+50%，5秒</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#fbbf24;">🔥</span>
+              <span class="legend-label">急速射击</span>
+              <span class="legend-desc">射速翻倍，5秒</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#34d399;">✨</span>
+              <span class="legend-label">散射弹幕</span>
+              <span class="legend-desc">散射三连，5秒</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#c084fc;">🛡️</span>
+              <span class="legend-label">无敌护盾</span>
+              <span class="legend-desc">免疫伤害，4秒</span>
+            </div>
+            <div class="legend-hint">撞击发光小球即可获取</div>
+          </aside>
+        </div>
+
+        <footer class="game-footer">
+          <span>按住空格持续发射；被碰到会失去生命。</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+
+</html>
